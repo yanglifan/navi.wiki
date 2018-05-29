@@ -91,3 +91,9 @@ public class OrderService {
     }
 }
 ```
+
+Within a business call flow, several stages can be defined. In the above sample, the order creation is a business call flow, and it has a stage defined by an interface `OrderCreateHandler` (for simple, we just define one stage). This interface (stage) can have several implementations, like `AndroidV1Handler`, `H5Handler` to used to handle different scenarios.
+
+For a concrete scenario, how to select an appropriate implementation? Navi provides a solution.
+
+Navi provides a mechanism based on Annotation. There are some annotations build-in Navi called "Matcher", like `EqualMatcher`, `VersionMatcher`. Implementations add matchers on it to define in which scenario should be use this implementation.
