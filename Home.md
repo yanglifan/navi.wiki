@@ -40,7 +40,8 @@ The code which likes the above one will have a lot of problems. The major proble
 
 And the other problems involves readability is bad, maintainability is bad, hard to test...
 
-##Solve
+## Solve
+
 So what an ideal code looks like:
 
 ```java
