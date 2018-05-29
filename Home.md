@@ -1,4 +1,4 @@
-#What is Navi
+# What is Navi
 
 Navi, the name is short for "Navigation" or "Navigator", which means it can help to navigate the call flow to find appropriate components in a complex business system.
 
@@ -8,7 +8,7 @@ With Navi, developers can build complex business systems with good mantainabilit
 
 Navi is easy to use and also provide custom mechanisms.
 
-#What is Navi for
+# What is Navi for
 
 At the beginning, most of business systems were simple, may be just a bunch of CRUD operations. But along with the business growth, the logic will become to be more and more complex. After several iterations, for one function, there will be a mount of logic branches:
 
