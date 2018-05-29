@@ -1,50 +1,29 @@
-# Navi: Annotation Based Component Selector
+# What is Navi for?
+Navi, the name is short for "Navigation" or "Navigator", which means it can help to navigate the call flow to find appropriate components in a complex business system.
 
-[![](https://travis-ci.com/yanglifan/navi.svg?branch=master)](https://travis-ci.com/yanglifan/navi)
-[![codecov](https://codecov.io/gh/yanglifan/navi/branch/master/graph/badge.svg)](https://codecov.io/gh/yanglifan/navi)
+At the beginning, most of business systems were simple, may be just a bunch of CRUD operations. But along with the business growth, the logic will become to be more and more complex. After several iterations, for one function, there will be a mount of logic branches:
 
-## Why?
-
-The reason to create this project is to simplify the business system design and dev. 
-
-Why this project can make these works to be more simple? Actually, at the beginning, most of business systems are very simple, may be just a CRUD system. But along with the business growth, the logic will become to be more and more complex. For one function, amount of branches will be generated:
-1. Different client types (PC Web, H5 Web, Android, IOS, Phone, Pad, TV, XBox...)
-1. Different client versions
-1. Different countries and areas
-1. Different types of users
-1. Other business dimensions...
-
-These different branches will have different logic, but still need to be integrated with the trunk logic. So how to organize the code? With if...else and switch? That would be a disaster for the maintainability and extendability.
-
-With Navi, developers can implement the complex logic with elegant way.
- 
-## How?
- 
 ```java
-@EqualMatcher(propertyPath = "clientType", expectValue = "android")
-@VersionMatcher(versionRange = "[1.0.0,2.0.0)")
-public class AndroidV1OrderCreateHandler implements OrderCreateHandler {
-
-}
-
-OrderRequest request = new OrderRequest():
-request.setClientType("android");
-request.setVersion("1.5.0");
-
-// this handler is AndroidOrderCreateHandler
-public class OrderCreateService {
-    public OrderCreateResponse createOrder(OrderRequest request) {
-        // ...
-        // Trunk Logic
-        // ...
-        
-        // Branch Logic
-        OrderCreateHandler handler = selector.select(request, OrderCreateHandler.class);
-        handler.handle(request);
-        
-        // ...
-        // Trunk Logic
-        // ...
+public OrderCreateResult createOrder(OrderCreateRequest req) {
+    Order order = Order.create(req);
+    
+    if (req.getClientType().equals(ANDROID)) {
+        // Do for the common android client.
+        if (Version.create("1.0.0", "2.0.0").within(req.getClientVersion()) {
+             // Do for android client v1.
+        } else if (Version.create("2.0.0", "3.0.0").within(req.getClientVersion()) {
+             // DO for android client v2.
+        } else {
+             // Do for other versions android client.
+        }
     }
+
+    if (req.getClientType().equals(H5)) {
+        // Do for H5.
+    }
+
+    orderRepository.save(order);
+
+    return OrderCreateResponse.create(order, req);
 }
 ```
