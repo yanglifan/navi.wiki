@@ -1,7 +1,15 @@
-# What is Navi for?
+#What is Navi
+
 Navi, the name is short for "Navigation" or "Navigator", which means it can help to navigate the call flow to find appropriate components in a complex business system.
 
-## Problem
+So in the brief, **Navi is a framework which provides annotation-based components selection function.**
+
+With Navi, developers can build complex business systems with good mantainability and extendability.
+
+Navi is easy to use and also provide custom mechanisms.
+
+#What is Navi for
+
 At the beginning, most of business systems were simple, may be just a bunch of CRUD operations. But along with the business growth, the logic will become to be more and more complex. After several iterations, for one function, there will be a mount of logic branches:
 
 ```JAVA
@@ -40,7 +48,7 @@ The code which likes the above one will have a lot of problems. The major proble
 
 And the other problems involves readability is bad, maintainability is bad, hard to test...
 
-## Solve
+#How to Solve
 
 So what an ideal code looks like:
 
@@ -96,4 +104,4 @@ Within a business call flow, several stages can be defined. In the above sample,
 
 For a concrete scenario, how to select an appropriate implementation? Navi provides a solution.
 
-Navi provides a mechanism based on Annotation. There are some annotations build-in Navi called "Matcher", like `EqualMatcher`, `VersionMatcher`. Implementations add matchers on it to define in which scenario should be use this implementation.
+Navi provides a mechanism based on Annotation. There are some annotations build-in Navi called "Matcher", like `EqualMatcher`, `VersionMatcher`. Implementations add matchers on it to define in which scenario should use this implementation.
