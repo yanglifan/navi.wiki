@@ -1,0 +1,1 @@
+Since this project is used to replace the conditional statement. So the performance is also needed to be considered. Currently (1.1.x), the performance of Navi is slower 2 ~ 3 times than the conditional statement (with single `EqualMatcher`).
